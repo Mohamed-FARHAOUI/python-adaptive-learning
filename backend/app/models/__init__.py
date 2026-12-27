@@ -6,3 +6,4 @@ from .student_answer import StudentAnswer
 from .topic import Topic
 from .user import User
 from .progress import Progress
+from .certificate import Certificate

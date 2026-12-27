@@ -42,4 +42,8 @@ def create_app(config_class=Config):
     from .progress import progress_bp
     app.register_blueprint(progress_bp)
 
+        
+    from .certificates import certificates_bp
+    app.register_blueprint(certificates_bp)
+
     return app
