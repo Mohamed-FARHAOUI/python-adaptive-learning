@@ -1,9 +1,11 @@
 from datetime import datetime, timezone
 
-from ..extensions import bcrypt, db
+from flask_login import UserMixin
+
+from ..extensions import bcrypt, db, login_manager
 
 
-class User(db.Model):
+class User(UserMixin, db.Model):
     __tablename__ = "users"
 
     id = db.Column(db.Integer, primary_key=True)
@@ -19,3 +21,8 @@ class User(db.Model):
 
     def check_password(self, password):
         return bcrypt.check_password_hash(self.password_hash, password)
+
+
+@login_manager.user_loader
+def load_user(user_id):
+    return db.session.get(User, int(user_id))

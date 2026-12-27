@@ -1,7 +1,7 @@
 from flask import Flask
 
 from .config import FRONTEND_DIR, Config
-from .extensions import bcrypt, db, migrate
+from .extensions import bcrypt, csrf, db, login_manager, migrate, limiter
 
 
 def create_app(config_class=Config):
@@ -20,8 +20,17 @@ def create_app(config_class=Config):
 
     bcrypt.init_app(app)
     from . import models  # noqa: F401  (registers the tables)
+    
+    csrf.init_app(app)
+    login_manager.init_app(app)
+    login_manager.login_view = "auth.login"
+
+    limiter.init_app(app)
 
     from .main import main_bp
     app.register_blueprint(main_bp)
+
+    from .auth import auth_bp
+    app.register_blueprint(auth_bp)
 
     return app
