@@ -1,0 +1,22 @@
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+BACKEND_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = BACKEND_DIR.parent / "frontend"
+
+load_dotenv(BACKEND_DIR / ".env")
+
+
+class Config:
+    SECRET_KEY = os.getenv("SECRET_KEY")
+    # Relative SQLite paths are resolved inside backend/instance/
+    SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL", "sqlite:///app.db")
+
+
+class TestConfig(Config):
+    TESTING = True
+    SECRET_KEY = "test-only-key"
+    SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+    WTF_CSRF_ENABLED = False
