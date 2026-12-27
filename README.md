@@ -48,7 +48,7 @@ The project is developed collaboratively by three team members, with responsibil
 
 ### Parallel Development
 
-![Team Workflow](docs/images/team-workflow1.png)
+![Team Workflow](docs/images/team-workflow.png)
 
 *Parallel development workflow illustrating the responsibilities of the three team members.*
 
