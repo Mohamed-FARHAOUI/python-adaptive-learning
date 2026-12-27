@@ -1,0 +1,50 @@
+credentials.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Flask instance and database
+backend/instance/*
+!backend/instance/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated ML data
+machine_learning/data/raw/*
+!machine_learning/data/raw/.gitkeep
+machine_learning/data/processed/*
+!machine_learning/data/processed/.gitkeep
+
+# Trained model files
+machine_learning/saved_models/*
+!machine_learning/saved_models/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
