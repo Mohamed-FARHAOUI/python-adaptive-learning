@@ -35,5 +35,8 @@ def create_app(config_class=Config):
 
     from .learning import learning_bp
     app.register_blueprint(learning_bp)
+    
+    from .assessment import assessment_bp
+    app.register_blueprint(assessment_bp)
 
     return app
