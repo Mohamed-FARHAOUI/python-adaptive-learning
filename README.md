@@ -48,19 +48,19 @@ The project is developed collaboratively by three team members, with responsibil
 
 ### Parallel Development
 
-![Team Workflow](docs/images/team-workflow.png)
+![Team Workflow](docs/images/team-workflow2.png)
 
-*Parallel development workflow illustrating the responsibilities of each team member and the GitHub integration process.*
+*Parallel development workflow illustrating the responsibilities of the three team members.*
 
 ### Team Responsibilities
 
 | Team Member | Responsibility |
 |---|---|
-| Person 1 | Backend Development & Database |
-| Person 2 | Machine Learning & Recommendations |
-| Person 3 | Frontend Development & User Experience |
+| Member 1 | Backend Development & Database |
+| Member 2 | Machine Learning & Recommendations |
+| Member 3 | Frontend Development & User Experience |
 
-### Collaboration Workflow
+### GitHub Integration
 
 Each member develops their assigned components independently using dedicated Git branches.
 
