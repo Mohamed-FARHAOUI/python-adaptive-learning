@@ -10,3 +10,6 @@ def test_topic_has_lessons(app):
         db.session.add(topic)
         db.session.commit()
         assert topic.lessons[0].topic_id == topic.id
+
+def test_lessons_require_login(client):
+    assert client.get("/lessons/").status_code == 302

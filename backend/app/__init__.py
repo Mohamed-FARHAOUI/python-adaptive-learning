@@ -33,4 +33,7 @@ def create_app(config_class=Config):
     from .auth import auth_bp
     app.register_blueprint(auth_bp)
 
+    from .learning import learning_bp
+    app.register_blueprint(learning_bp)
+
     return app
