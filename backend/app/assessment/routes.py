@@ -28,3 +28,12 @@ def result(attempt_id):
     if attempt.user_id != current_user.id:
         abort(404)  # students only see their own results
     return render_template("assessment/result.html", attempt=attempt)
+
+
+@assessment_bp.get("/list")
+@login_required
+def quiz_list():
+    quizzes = db.session.scalars(db.select(Quiz).order_by(Quiz.id))
+    return {"quizzes": [
+        {"id": q.id, "title": q.title, "topic_id": q.topic_id}
+        for q in quizzes]}

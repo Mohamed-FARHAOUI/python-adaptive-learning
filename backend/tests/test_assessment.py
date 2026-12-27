@@ -42,3 +42,7 @@ def test_submit_quiz(app, client):
     db.session.add(theirs)
     db.session.commit()
     assert client.get(f"/quizzes/result/{theirs.id}").status_code == 404
+
+
+def test_quiz_list_requires_login(client):
+    assert client.get("/quizzes/list").status_code == 302
