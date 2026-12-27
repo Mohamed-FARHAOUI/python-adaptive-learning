@@ -1,7 +1,7 @@
 from flask import Flask
 
 from .config import FRONTEND_DIR, Config
-from .extensions import db, migrate
+from .extensions import bcrypt, db, migrate
 
 
 def create_app(config_class=Config):
@@ -17,6 +17,9 @@ def create_app(config_class=Config):
 
     db.init_app(app)
     migrate.init_app(app, db)
+
+    bcrypt.init_app(app)
+    from . import models  # noqa: F401  (registers the tables)
 
     from .main import main_bp
     app.register_blueprint(main_bp)

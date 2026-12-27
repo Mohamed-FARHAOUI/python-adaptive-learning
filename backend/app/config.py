@@ -13,6 +13,7 @@ class Config:
     SECRET_KEY = os.getenv("SECRET_KEY")
     # Relative SQLite paths are resolved inside backend/instance/
     SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL", "sqlite:///app.db")
+    BCRYPT_HANDLE_LONG_PASSWORDS = True
 
 
 class TestConfig(Config):
