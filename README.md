@@ -126,15 +126,6 @@ Screenshots will be added as the platform develops.
 
 Each screenshot will include a short description explaining the functionality demonstrated.
 
-Example:
-
-```markdown
-![Initial Assessment](docs/images/initial-assessment.png)
-
-*Initial assessment interface used to evaluate the learner's Python knowledge.*
-```
-
----
 
 ## Project Status
 
