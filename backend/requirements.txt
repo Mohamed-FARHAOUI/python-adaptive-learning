@@ -13,5 +13,4 @@ joblib
 pytest
 pytest-flask
 Flask-Limiter
-Flask-Limiter
 reportlab

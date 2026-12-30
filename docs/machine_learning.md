@@ -6,7 +6,7 @@ We have little real data yet, so the training data is synthetic.
 ## Dataset
 5,000 simulated students, 12 Python topics, about 100,000 rows.
 One row is what we know about a student and topic before a quiz attempt.
-Saved to `data/processed/student_learning_dataset.csv`.
+Saved to `machine_learning/data/processed/student_learning_dataset.csv`.
 
 ## Simulated profiles (generator only, not model inputs)
 
@@ -55,7 +55,7 @@ Saved to `data/processed/student_learning_dataset.csv`.
 2. Explore and clean it (Matplotlib, Seaborn)
 3. Train the Random Forest (Scikit-learn)
 4. Evaluate: accuracy, precision, recall, F1-score, confusion matrix
-5. Save to `models/random_forest_model.pkl` (Joblib)
+5. Save to `machine_learning/saved_models/random_forest_model.pkl` (Joblib)
 6. Use it in Flask for `GET /api/recommendations`
 
 
@@ -63,7 +63,7 @@ Saved to `data/processed/student_learning_dataset.csv`.
 
 ## Data generator
 
-`src/generate_dataset.py`
+`machine_learning/generate_dataset.py`
 
 ```python
 from pathlib import Path
@@ -125,7 +125,7 @@ for user_id in range(1, 5001):
             topic_id = topic_id + 1 if topic_id < 12 else int(rng.integers(1, 13))
 
 df = pd.DataFrame(rows)
-output = Path("data/processed/student_learning_dataset.csv")
+output = Path("machine_learning/data/processed/student_learning_dataset.csv")
 output.parent.mkdir(parents=True, exist_ok=True)
 df.to_csv(output, index=False)
 print(df.head())
