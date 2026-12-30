@@ -48,7 +48,7 @@ Saved to `data/processed/student_learning_dataset.csv`.
 
 ## How everything works together
 
-![Machine learning workflow](docs/images/workflow.png)
+![Machine learning workflow](images/workflow.png)
 
 ## Workflow
 1. Generate data (NumPy, Pandas)
